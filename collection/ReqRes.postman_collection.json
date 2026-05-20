@@ -6,7 +6,6 @@
     "_exporter_id": "51200846",
     "_collection_link": "https://go.postman.co/collection/51200846-4a6f9d6e-11a2-4ad3-b304-1d67f36a9c38?source=collection_link"
   },
-  
   "item": [
     {
       "name": "login",
@@ -43,6 +42,27 @@
     },
     {
       "name": "loginWithMissingEmail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Error message exists\", function () {\r",
+              "    pm.expect(response.error || response.message).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -62,14 +82,11 @@
           }
         },
         "url": {
-          "raw": "https://reqres.in/api/app-users/login",
-          "protocol": "https",
+          "raw": "{{baseUrl}}/app-users/login",
           "host": [
-            "reqres",
-            "in"
+            "{{baseUrl}}"
           ],
           "path": [
-            "api",
             "app-users",
             "login"
           ]
@@ -79,6 +96,29 @@
     },
     {
       "name": "userVerify",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Token exists\", function () {\r",
+              "    pm.expect(response.token).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.collectionVariables.set(\"token\", response.token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -90,7 +130,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"email\": \"mf588023@gmail.com\",\r\n  \"token\": \"55555552\"\r\n}",
+          "raw": "{\r\n  \"email\": \"mf588023@gmail.com\",\r\n  \"token\": \"00146938\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -112,6 +152,27 @@
     },
     {
       "name": "appUsers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"User email exists\", function () {\r",
+              "    pm.expect(response.email).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disableBodyPruning": true
       },
@@ -121,7 +182,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "f7ea80fac76318461d29b5202c1fd89c9faa93f312cde3ef1ed7afdaebae7c27",
+              "value": "87cc2c7ecb9691ed74e93bfa96201a0ef655981c1a4661ae2f7dfc4caf08b333",
               "type": "string"
             }
           ]
@@ -153,6 +214,27 @@
     },
     {
       "name": "UnauthorizedAppUsers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 401\", function () {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Unauthorized message exists\", function () {\r",
+              "    pm.expect(response.error || response.message).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "protocolProfileBehavior": {
         "disableBodyPruning": true
       },
@@ -180,14 +262,11 @@
           "raw": "{\r\n  \"email\": \"mf588023@gmail.com\",\r\n  \"token\": \"31963731\"\r\n}"
         },
         "url": {
-          "raw": "https://reqres.in/api/app-users/me",
-          "protocol": "https",
+          "raw": "{{baseUrl}}/app-users/me",
           "host": [
-            "reqres",
-            "in"
+            "{{baseUrl}}"
           ],
           "path": [
-            "api",
             "app-users",
             "me"
           ]
@@ -197,6 +276,32 @@
     },
     {
       "name": "userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Verify first name\", function () {\r",
+              "    pm.expect(response.data.first_name).to.eql(\"Janet\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verify email\", function () {\r",
+              "    pm.expect(response.data.email)\r",
+              "        .to.eql(\"janet.weaver@reqres.in\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -217,14 +322,11 @@
           }
         ],
         "url": {
-          "raw": "https://reqres.in/api/users/2",
-          "protocol": "https",
+          "raw": "{{baseUrl}}/users/2",
           "host": [
-            "reqres",
-            "in"
+            "{{baseUrl}}"
           ],
           "path": [
-            "api",
             "users",
             "2"
           ]
@@ -234,6 +336,21 @@
     },
     {
       "name": "InvalidUserId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -254,14 +371,11 @@
           }
         ],
         "url": {
-          "raw": "https://reqres.in/api/users/1223",
-          "protocol": "https",
+          "raw": "{{baseUrl}}/users/1223",
           "host": [
-            "reqres",
-            "in"
+            "{{baseUrl}}"
           ],
           "path": [
-            "api",
             "users",
             "1223"
           ]
@@ -271,6 +385,35 @@
     },
     {
       "name": "update",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Verify updated name\", function () {\r",
+              "    pm.expect(response.name).to.eql(\"Mahbub\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verify updated job\", function () {\r",
+              "    pm.expect(response.job).to.eql(\"SQA Engineer\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"updatedAt exists\", function () {\r",
+              "    pm.expect(response.updatedAt).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -314,6 +457,21 @@
     },
     {
       "name": "invalidUpdate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -357,6 +515,32 @@
     },
     {
       "name": "partialUpdate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Verify company updated\", function () {\r",
+              "    pm.expect(response.Company)\r",
+              "        .to.eql(\"Ostad Limited\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"updatedAt exists\", function () {\r",
+              "    pm.expect(response.updatedAt).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -427,6 +611,14 @@
     {
       "key": "baseUrl",
       "value": "https://reqres.in/api"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
     }
   ]
 }
