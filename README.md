@@ -2,6 +2,13 @@
 
 This project contains automated API test cases for the ReqRes / App Users API using **Postman Collection Runner**. It validates authentication, user management, and negative scenarios with structured test scripts.
 
+## Requirements:
+Base URL: https://reqres.in/api
+- Login with registered credentials — capture authToken
+- GET user by userId — verify name & email match
+- PUT Updated profile — verify updatedAt timestamp
+- PATCH single field — verify only that field changed
+- Execute bad requests using stored data — assert 4xx errors
 ---
 
 ## 📌 Project Overview
